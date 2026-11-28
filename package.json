@@ -10,23 +10,23 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.134.0",
-    "@atproto/api": "^0.27.0",
+    "@atproto/api": "^0.32.7",
     "@tailwindcss/typography": "^0.5.20",
     "gray-matter": "^4.0.3",
-    "next": "^16.4.1",
+    "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "recharts": "^3.10.1",
-    "resend": "^6.33.0",
-    "twitter-api-v2": "^1.29.1"
+    "recharts": "^3.11.1",
+    "resend": "^6.40.0",
+    "twitter-api-v2": "^1.31.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^26",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9",
-    "eslint-config-next": "^16.4.1",
+    "eslint-config-next": "^16.4.6",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^6"
