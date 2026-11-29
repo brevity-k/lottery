@@ -1,7 +1,18 @@
 {
   "lottery": "millionaire-for-life",
-  "lastUpdated": "2026-11-28T14:57:49.377Z",
+  "lastUpdated": "2026-11-29T14:57:20.064Z",
   "draws": [
+    {
+      "date": "2026-11-28",
+      "numbers": [
+        16,
+        22,
+        32,
+        34,
+        51
+      ],
+      "bonusNumber": 5
+    },
     {
       "date": "2026-11-27",
       "numbers": [

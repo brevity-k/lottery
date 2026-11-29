@@ -1,7 +1,19 @@
 {
   "lottery": "powerball",
-  "lastUpdated": "2026-11-28T14:57:42.686Z",
+  "lastUpdated": "2026-11-29T14:57:17.515Z",
   "draws": [
+    {
+      "date": "2026-11-28",
+      "numbers": [
+        1,
+        25,
+        38,
+        44,
+        67
+      ],
+      "bonusNumber": 2,
+      "multiplier": 3
+    },
     {
       "date": "2026-11-25",
       "numbers": [
