@@ -1,7 +1,31 @@
 {
   "lottery": "take5",
-  "lastUpdated": "2026-12-05T15:06:27.105Z",
+  "lastUpdated": "2026-12-06T15:07:16.454Z",
   "draws": [
+    {
+      "date": "2026-12-05",
+      "numbers": [
+        1,
+        14,
+        24,
+        28,
+        32
+      ],
+      "bonusNumber": null,
+      "drawTime": "midday"
+    },
+    {
+      "date": "2026-12-05",
+      "numbers": [
+        7,
+        14,
+        15,
+        31,
+        38
+      ],
+      "bonusNumber": null,
+      "drawTime": "evening"
+    },
     {
       "date": "2026-12-04",
       "numbers": [
