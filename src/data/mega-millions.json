@@ -1,7 +1,18 @@
 {
   "lottery": "mega-millions",
-  "lastUpdated": "2026-12-11T22:47:11.517Z",
+  "lastUpdated": "2026-12-12T21:28:28.971Z",
   "draws": [
+    {
+      "date": "2026-12-11",
+      "numbers": [
+        10,
+        19,
+        33,
+        40,
+        41
+      ],
+      "bonusNumber": 1
+    },
     {
       "date": "2026-12-08",
       "numbers": [
