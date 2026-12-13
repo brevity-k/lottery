@@ -1,7 +1,19 @@
 {
   "lottery": "ny-lotto",
-  "lastUpdated": "2026-12-12T21:28:29.595Z",
+  "lastUpdated": "2026-12-13T20:49:15.144Z",
   "draws": [
+    {
+      "date": "2026-12-12",
+      "numbers": [
+        1,
+        12,
+        19,
+        24,
+        44,
+        48
+      ],
+      "bonusNumber": 50
+    },
     {
       "date": "2026-12-09",
       "numbers": [
