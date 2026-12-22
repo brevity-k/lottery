@@ -12,6 +12,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import { withRetry } from './retry';
+import { buildGameFacts } from './game-facts';
 import {
   CLAUDE_MODEL,
   BLOG_QUEUE,
@@ -255,7 +256,7 @@ Total draws in database: ${data.draws.length}`;
 }
 
 /**
- * Build analysis sections for all active games (skips retired games).
+ * Build the current rules plus analysis sections for all active games (skips retired games).
  * Returns a combined string, or empty string if no data is available.
  */
 export function buildAllGameAnalysis(): string {
@@ -267,10 +268,11 @@ export function buildAllGameAnalysis(): string {
     return true;
   });
 
-  return activeGames
+  const analysis = activeGames
     .map((g) => buildGameAnalysis(g.slug, g.name, g.maxMain, g.hasBonus, g.bonusLabel))
-    .filter(Boolean)
-    .join('\n\n');
+    .filter(Boolean);
+
+  return analysis.length === 0 ? '' : [buildGameFacts(), ...analysis].join('\n\n');
 }
 
 // ---------------------------------------------------------------------------
@@ -578,6 +580,8 @@ IMPORTANT:
 - Hit the word range: ${category.minWords}-${category.maxWords} words
 - Use the approved title exactly as given
 - Use the key data points from the outline — cite specific numbers from the lottery data
+- Take odds, prices, formats and draw schedules only from CURRENT GAME RULES, never from memory
+- Double-check any arithmetic you include, and leave out figures you can't derive from the data
 - Output ONLY valid JSON with: slug, title, description, category, content`;
 
   // Estimate max_tokens from maxWords (roughly 4x words = tokens, plus overhead for JSON)
@@ -622,7 +626,7 @@ Category: ${draft.category}
 Content:
 ${draft.content}
 
-=== RAW LOTTERY DATA (source of truth) ===
+=== GAME RULES AND RAW LOTTERY DATA (source of truth) ===
 ${gameSections}
 
 === CATEGORY RULES ===
@@ -637,18 +641,20 @@ Plus any route starting with: ${VALID_ROUTE_PREFIXES.join(', ')}
 
 CHECK ONLY THESE — reject ONLY for serious errors:
 1. Are any specific numbers WRONG? (e.g., says "#28 appeared 200 times" but data shows 173). Minor rounding or omitting tied numbers is OK.
-2. Does the content contain forbidden terms: ${category.forbiddenTerms.join(', ')}?
-3. Does it claim patterns can PREDICT future outcomes?
+2. Does any statement contradict CURRENT GAME RULES (odds, price, format, multiplier, draw days, rule history)? Old rules are fine when clearly described as past.
+3. Is any calculation wrong? Redo the arithmetic for every derived figure (cost per chance, probabilities, number of tickets).
+4. Does the content contain forbidden terms: ${category.forbiddenTerms.join(', ')}?
+5. Does it claim patterns can PREDICT future outcomes?
 
 APPROVE if the post is factually reasonable, even with minor imprecisions. Do NOT reject for: rounding differences, incomplete lists, missing links, stylistic issues, or missing source citations.
 
-Put your checking in "notes" (under 300 words). List only serious errors in "corrections", and leave it empty when you approve.`;
+Put your checking in "notes" (under 400 words). List only serious errors in "corrections", and leave it empty when you approve.`;
 
   const result = await withRetry(
     async () => {
       const message = await client.messages.create({
         model: CLAUDE_MODEL,
-        max_tokens: 4096,
+        max_tokens: 8192,
         output_config: { format: { type: 'json_schema', schema: FACT_CHECK_SCHEMA } },
         messages: [{ role: 'user', content: prompt }],
       });
@@ -723,6 +729,22 @@ function parseJsonResponse<T>(text: string): T {
  * Parse a blog post JSON from Claude output, with robust repair for unescaped HTML content.
  */
 export function parseBlogJson(text: string): BlogPost {
+  const post = extractBlogJson(text);
+  return {
+    ...post,
+    slug: stripStrayEscapes(post.slug),
+    title: stripStrayEscapes(post.title),
+    description: stripStrayEscapes(post.description),
+    content: stripStrayEscapes(post.content),
+  };
+}
+
+/** Claude sometimes double-escapes the HTML, leaving href=\"...\", which breaks links. */
+function stripStrayEscapes(value: string): string {
+  return value?.replace(/\\n/g, '\n').replace(/\\(["'/])/g, '$1');
+}
+
+function extractBlogJson(text: string): BlogPost {
   // 1. Try the generic parser first
   try {
     const result = parseJsonResponse<BlogPost>(text);
