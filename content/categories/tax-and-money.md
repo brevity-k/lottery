@@ -38,11 +38,12 @@ VOICE AND STYLE:
 
 TAX FACTS TO USE (verify against current data):
 - Federal withholding: 24% on prizes over $5,000
-- Federal top marginal rate: 37% for income above $626,350 (single filers, 2025)
+- Federal top marginal rate: 37% for income above $640,600 (single filers, 2026)
 - The effective federal burden on large jackpots is typically 37% after withholding and tax return
 - Lump sum cash option is typically 60% of the advertised jackpot
 - No state income tax on lottery winnings: California, Florida, New Hampshire, South Dakota, Tennessee, Texas, Washington, Wyoming
-- Some states have lottery-specific exemptions (Pennsylvania exempts lottery winnings from state income tax)
+- California is the only state with an income tax that exempts its lottery prizes. Pennsylvania has taxed cash prizes at 3.07% since 2016
+- Take every state rate from STATE TAX RATES in the lottery data provided
 
 STRUCTURE (use these exact HTML tags, never markdown):
 - <h2> for major calculation sections (at least 4 sections)
