@@ -332,7 +332,7 @@ const seedPosts: BlogPost[] = [
       <p>For smaller prizes ($2-$10,000), the automatic multiplier adds meaningful value. A $200 win becomes $400-$2,000 without paying extra. Whether this compensates for the 150% ticket price increase depends on how often you win — which, given the odds, is not often.</p>
 
       <h2>How It Plays: The Basics</h2>
-      <p>Pick <strong>5 numbers from 1-70</strong> and <strong>1 Mega Ball from 1-24</strong>. Drawings happen <strong>Tuesday and Friday at 11:00 PM ET</strong> at WSB-TV studios in Atlanta. The overall odds of winning any prize are about 1 in 24. Our <a href="/mega-millions/statistics">Mega Millions statistics page</a> shows the full frequency breakdown across all 2,486 draws in our database.</p>
+      <p>Pick <strong>5 numbers from 1-70</strong> and <strong>1 Mega Ball from 1-24</strong>. Drawings happen <strong>Tuesday and Friday at 11:00 PM ET</strong> at WSB-TV studios in Atlanta. The overall odds of winning any prize are about 1 in 23. Our <a href="/mega-millions/statistics">Mega Millions statistics page</a> shows the full frequency breakdown across all 2,486 draws in our database.</p>
       <p>Jackpot winners choose between a <strong>lump sum</strong> (roughly 50-60% of the advertised amount) and an <strong>annuity</strong> (30 payments over 29 years, each 5% larger). Both are subject to federal tax (up to 37%) and <a href="/tools/tax-calculator">state taxes that vary dramatically</a> — from 0% in Florida to 10.9% in New York.</p>
 
       <h2>Mega Millions vs. Powerball in 2026</h2>
