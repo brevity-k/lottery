@@ -36,17 +36,8 @@ VOICE AND STYLE:
 - Do not declare a "best" game — present the tradeoffs and let the reader decide
 - 1000-1500 words. Thoroughness is the value.
 
-GAME DATA TO USE (from the lottery data provided):
-For Powerball vs. Mega Millions comparisons:
-- Powerball: 5/69 + 1/26, ticket $2, jackpot odds 1 in 292,201,338
-- Mega Millions: 5/70 + 1/24, ticket $5 (as of April 2025), jackpot odds 1 in 302,575,350
-- Mega Millions secondary prizes also increased with the price change
-- Both offer multipliers (Power Play and Megaplier) for additional cost
-
-For NY regional games:
-- Take 5: 5/39, no bonus ball, daily draws, much better overall odds
-- NY Lotto: 6/59 + bonus, Wednesday and Saturday draws
-- Millionaire for Life: 5/58 + 1/5 Millionaire Ball, daily draws, annuity prize structure
+GAME DATA TO USE:
+- Take every odds figure, price, format, multiplier rule and draw schedule from CURRENT GAME RULES in the lottery data provided
 
 STRUCTURE (use these exact HTML tags, never markdown):
 - <h2> for major comparison dimensions (at least 4: odds, prize structure, cost analysis, value for different player types)
@@ -55,7 +46,7 @@ STRUCTURE (use these exact HTML tags, never markdown):
 - <strong> for exact odds, dollar amounts, and the most important comparative facts
 - <em> for caveats, "this depends on" qualifications, and context notes
 - <table> with <thead> and <tbody> for the main side-by-side comparison — this is the centerpiece of the article
-- <blockquote> for the single most striking comparative fact (e.g., "The difference in jackpot odds between Powerball and Mega Millions is about 10 million tickets")
+- <blockquote> for the single most striking comparative fact (e.g., "The difference in jackpot odds between Powerball and Mega Millions is under 2 million combinations")
 - <ul> or <ol> with <li> for lists of pros/cons or prize tier breakdowns
 - <a href="..."> for internal links
 

@@ -47,9 +47,9 @@ TYPES OF NEWSWORTHY EVENTS (use whichever applies to the topic):
 
 KNOWN NOTABLE FACTS (use as context where relevant):
 - Largest US jackpot ever: $2.04 billion Powerball, November 7, 2022
-- Mega Millions ticket price increased from $2 to $5 in April 2025 (Megaplier retired)
+- Mega Millions ticket price increased from $2 to $5 in April 2025 (Megaplier retired, built-in multiplier added, jackpot odds improved to 1 in 290,472,336)
 - Cash4Life retired February 21, 2026; Millionaire for Life launched February 22, 2026
-- Mega Millions changed its ball pool from 1-75 to 1-70 in October 2017
+- Mega Millions changed its ball pool from 1-75 to 1-70 in October 2017, removing numbers 71-75
 
 STRUCTURE (use these exact HTML tags, never markdown):
 - <h2> for the main story sections (at least 3: the news, the context, what it means)
