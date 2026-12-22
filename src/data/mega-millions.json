@@ -1,7 +1,95 @@
 {
   "lottery": "mega-millions",
-  "lastUpdated": "2026-11-23T17:12:24.427Z",
+  "lastUpdated": "2026-12-21T14:03:47.785Z",
   "draws": [
+    {
+      "date": "2026-12-18",
+      "numbers": [
+        17,
+        48,
+        50,
+        55,
+        70
+      ],
+      "bonusNumber": 13
+    },
+    {
+      "date": "2026-12-15",
+      "numbers": [
+        10,
+        22,
+        24,
+        58,
+        60
+      ],
+      "bonusNumber": 6
+    },
+    {
+      "date": "2026-12-11",
+      "numbers": [
+        10,
+        19,
+        33,
+        40,
+        41
+      ],
+      "bonusNumber": 1
+    },
+    {
+      "date": "2026-12-08",
+      "numbers": [
+        29,
+        32,
+        42,
+        45,
+        57
+      ],
+      "bonusNumber": 15
+    },
+    {
+      "date": "2026-12-04",
+      "numbers": [
+        10,
+        17,
+        23,
+        33,
+        49
+      ],
+      "bonusNumber": 13
+    },
+    {
+      "date": "2026-12-01",
+      "numbers": [
+        11,
+        26,
+        29,
+        31,
+        52
+      ],
+      "bonusNumber": 10
+    },
+    {
+      "date": "2026-11-27",
+      "numbers": [
+        8,
+        16,
+        18,
+        33,
+        48
+      ],
+      "bonusNumber": 19
+    },
+    {
+      "date": "2026-11-24",
+      "numbers": [
+        38,
+        42,
+        44,
+        45,
+        62
+      ],
+      "bonusNumber": 16
+    },
     {
       "date": "2026-11-20",
       "numbers": [
