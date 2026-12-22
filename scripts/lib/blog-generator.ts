@@ -185,12 +185,17 @@ function getColdNumbers(draws: DrawResult[], max: number, count: number): Number
     .slice(0, count);
 }
 
-function getOverdueNumbers(draws: DrawResult[], max: number, count: number): OverdueStat[] {
+/**
+ * Numbers above `max` are ignored: older draws can contain balls the game has
+ * since retired (Mega Millions #71-#75, dropped in October 2017), and those
+ * would otherwise always top the overdue list.
+ */
+export function getOverdueNumbers(draws: DrawResult[], max: number, count: number): OverdueStat[] {
   const lastSeen = new Map<number, number>();
   for (let i = 1; i <= max; i++) lastSeen.set(i, draws.length);
   for (let i = 0; i < draws.length; i++) {
     for (const n of draws[i].numbers) {
-      if (!lastSeen.has(n) || lastSeen.get(n) === draws.length) {
+      if (lastSeen.get(n) === draws.length) {
         lastSeen.set(n, i);
       }
     }
