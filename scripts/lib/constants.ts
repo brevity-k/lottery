@@ -9,7 +9,7 @@
 
 import { RetryOptions } from './retry';
 
-/** Claude model used for blog generation and tax rate updates. */
+/** Claude model used for blog generation and tax rate checks. */
 export const CLAUDE_MODEL = 'claude-sonnet-4-6';
 
 // ---------------------------------------------------------------------------

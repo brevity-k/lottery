@@ -197,9 +197,12 @@ jobs:
             }
 
   quarterly-tax-update:
-    name: Quarterly Tax Rate Update
+    name: Quarterly Tax Rate Check
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
 
     steps:
       - name: Check if first week of quarter month
@@ -234,38 +237,16 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "::warning::ANTHROPIC_API_KEY is not set — quarterly tax update will be skipped"
+            echo "::warning::ANTHROPIC_API_KEY is not set — quarterly tax check will be skipped"
           fi
 
-      - name: Update tax rates via Claude API
+      - name: Check tax rates and open an issue if any need review
         if: (steps.check_quarter.outputs.run == 'true' || github.event_name == 'workflow_dispatch') && env.ANTHROPIC_API_KEY != ''
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: npx tsx scripts/update-tax-rates.ts
-
-      - name: Check for changes
-        if: steps.check_quarter.outputs.run == 'true' || github.event_name == 'workflow_dispatch'
-        id: check_changes
-        run: |
-          git diff --quiet src/data/state-tax-rates.ts || echo "changes=true" >> $GITHUB_OUTPUT
-
-      - name: Verify build succeeds
-        if: steps.check_changes.outputs.changes == 'true'
-        run: npm run build && npx tsx scripts/validate-build.ts
-
-      - name: Sync CLAUDE.md stats
-        if: steps.check_changes.outputs.changes == 'true'
-        run: npx tsx scripts/sync-claude-md.ts
-
-      - name: Commit and push tax rate updates
-        if: steps.check_changes.outputs.changes == 'true'
-        run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add src/data/state-tax-rates.ts CLAUDE.md
-          git commit -m "chore: quarterly tax rate update $(date -u +%Y-%m-%d)"
-          git pull --rebase origin main
-          git push
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: npx tsx scripts/check-tax-rates.ts
 
       - name: Notify on failure
         if: failure()
