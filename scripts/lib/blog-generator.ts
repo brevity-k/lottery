@@ -283,6 +283,47 @@ function getDayOfYear(date: Date): number {
 }
 
 // ---------------------------------------------------------------------------
+// Structured replies
+// ---------------------------------------------------------------------------
+
+/** `notes` comes first so the model can check its work before it answers. */
+const FACT_CHECK_SCHEMA = {
+  type: 'object',
+  properties: {
+    notes: { type: 'string', description: 'Brief check of the claims against the data' },
+    approved: { type: 'boolean' },
+    corrections: { type: 'array', items: { type: 'string' } },
+  },
+  required: ['notes', 'approved', 'corrections'],
+  additionalProperties: false,
+};
+
+const FRESH_TOPIC_SCHEMA = {
+  type: 'object',
+  properties: {
+    topic: { type: 'string' },
+    targetKeyword: { type: 'string' },
+  },
+  required: ['topic', 'targetKeyword'],
+  additionalProperties: false,
+};
+
+/**
+ * Parse a structured-output reply. A reply that stopped early (for example at
+ * max_tokens) can be cut-off JSON, so report that instead of a parse error.
+ */
+export function parseStructuredReply<T>(message: Anthropic.Message): T {
+  if (message.stop_reason !== 'end_turn') {
+    throw new Error(`Claude reply is incomplete (stop_reason: ${message.stop_reason})`);
+  }
+  const textBlock = message.content.find((b) => b.type === 'text');
+  if (!textBlock || textBlock.type !== 'text') {
+    throw new Error('Claude response contains no text block');
+  }
+  return JSON.parse(textBlock.text) as T;
+}
+
+// ---------------------------------------------------------------------------
 // Near-duplicate detection
 // ---------------------------------------------------------------------------
 
@@ -416,22 +457,17 @@ Rules:
 - Must be answerable from historical draw data, published odds, or state tax rules
 - No predictions, "winning strategies", or guarantees
 - targetKeyword: a 3-6 word search phrase a real person would type, lowercase
-
-Respond with ONLY valid JSON (no markdown fences):
-{"topic": "One-sentence description of the post", "targetKeyword": "search phrase"}`;
+- topic: a one-sentence description of the post`;
 
   return withRetry(
     async () => {
       const message = await client.messages.create({
         model: CLAUDE_MODEL,
-        max_tokens: 512,
+        max_tokens: 1024,
+        output_config: { format: { type: 'json_schema', schema: FRESH_TOPIC_SCHEMA } },
         messages: [{ role: 'user', content: prompt }],
       });
-      const textBlock = message.content.find((b) => b.type === 'text');
-      if (!textBlock || textBlock.type !== 'text') {
-        throw new Error('Claude response contains no text block');
-      }
-      const parsed = parseJsonResponse<{ topic: string; targetKeyword: string }>(textBlock.text);
+      const parsed = parseStructuredReply<{ topic: string; targetKeyword: string }>(message);
       if (!parsed.topic?.trim() || !parsed.targetKeyword?.trim()) {
         throw new Error('Fresh topic response missing topic or targetKeyword');
       }
@@ -577,7 +613,7 @@ export async function factCheck(
   draft: BlogPost,
   gameSections: string,
   category: CategoryConfig,
-): Promise<{ approved: boolean; corrections: string[]; correctedContent?: string }> {
+): Promise<{ approved: boolean; corrections: string[] }> {
   const prompt = `You are a fact-checker for MyLottoStats.com. Review the blog post below against the raw lottery data and category rules.
 
 === BLOG POST TO CHECK ===
@@ -606,34 +642,23 @@ CHECK ONLY THESE — reject ONLY for serious errors:
 
 APPROVE if the post is factually reasonable, even with minor imprecisions. Do NOT reject for: rounding differences, incomplete lists, missing links, stylistic issues, or missing source citations.
 
-Respond with ONLY valid JSON (no markdown fences, no explanation):
-{"approved": true, "corrections": []}
-or
-{"approved": false, "corrections": ["one serious error"]}`;
+Put your checking in "notes" (under 300 words). List only serious errors in "corrections", and leave it empty when you approve.`;
 
   const result = await withRetry(
     async () => {
       const message = await client.messages.create({
         model: CLAUDE_MODEL,
-        max_tokens: 512,
+        max_tokens: 4096,
+        output_config: { format: { type: 'json_schema', schema: FACT_CHECK_SCHEMA } },
         messages: [{ role: 'user', content: prompt }],
       });
 
-      const textBlock = message.content.find((b) => b.type === 'text');
-      if (!textBlock || textBlock.type !== 'text') {
-        throw new Error('Claude response contains no text block');
-      }
-
-      return parseJsonResponse<{ approved: boolean; corrections: string[]; correctedContent?: string | null }>(textBlock.text);
+      return parseStructuredReply<{ approved: boolean; corrections: string[] }>(message);
     },
     { ...RETRY_PRESETS.CLAUDE_API, label: 'Pass 3: Fact-check' },
   );
 
-  return {
-    approved: result.approved,
-    corrections: result.corrections || [],
-    correctedContent: result.correctedContent || undefined,
-  };
+  return { approved: result.approved, corrections: result.corrections };
 }
 
 // ---------------------------------------------------------------------------

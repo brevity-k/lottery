@@ -133,9 +133,6 @@ async function main() {
       if (result.approved) {
         console.log('  -> Approved');
         post = draft;
-        if (result.correctedContent) {
-          post.content = result.correctedContent;
-        }
         break;
       } else {
         console.log(`  -> Rejected (${result.corrections.join('; ')})`);

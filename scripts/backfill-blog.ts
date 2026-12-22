@@ -101,9 +101,6 @@ async function generatePost(
       const result = await factCheck(client, draft, gameSections, category);
 
       if (result.approved) {
-        if (result.correctedContent) {
-          draft.content = result.correctedContent;
-        }
         return draft;
       }
 

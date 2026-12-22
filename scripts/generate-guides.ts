@@ -151,9 +151,6 @@ async function generateGuide(
 
       if (result.approved) {
         console.log('  -> Approved');
-        if (result.correctedContent) {
-          draft.content = result.correctedContent;
-        }
         return blogPostToGuidePost(draft, topic.slug, today);
       } else {
         console.log(`  -> Rejected (${result.corrections.join('; ')})`);
