@@ -8,8 +8,10 @@
  * Skips gracefully if:
  *   - ANTHROPIC_API_KEY is not set
  *   - A post for today already exists
- *   - Every attempt produced a near-duplicate of an existing post
- *     (no post is better than a duplicate for SEO/AdSense)
+ *
+ * Exits 1 without publishing if every attempt fails, is rejected by the
+ * fact-check, or duplicates an existing post, so the workflow opens an issue
+ * instead of passing with nothing published.
  */
 
 import Anthropic from '@anthropic-ai/sdk';
@@ -30,6 +32,13 @@ import {
   generateFreshTopic,
   BlogPost,
 } from './lib/blog-generator';
+
+/** Every attempt was used up without a publishable post. */
+class NoPostError extends Error {
+  constructor(reason: string) {
+    super(`No post published: ${reason}`);
+  }
+}
 
 // ---------------------------------------------------------------------------
 // Main
@@ -138,23 +147,22 @@ async function main() {
         console.log(`  -> Rejected (${result.corrections.join('; ')})`);
         retries++;
         if (retries > maxRetries) {
-          console.log('Skipped: max retries exceeded after fact-check rejections.');
-          return;
+          throw new NoPostError('every attempt was used, the last one rejected by the fact-check');
         }
         console.log(`  Retrying (attempt ${retries + 1}/${maxRetries + 1})...`);
       }
     } catch (err) {
+      if (err instanceof NoPostError) throw err;
       console.error('Generation error:', err instanceof Error ? err.message : err);
       retries++;
       if (retries > maxRetries) {
-        console.log('Skipped: max retries exceeded after errors.');
-        return;
+        throw new NoPostError('every attempt was used, the last one failed with the error above');
       }
       console.log(`  Retrying (attempt ${retries + 1}/${maxRetries + 1})...`);
     }
   }
 
-  if (!post) return;
+  if (!post) throw new NoPostError('no attempt produced a post');
 
   post.slug = ensureKeywordInSlug(post.slug, targetKeyword);
 
